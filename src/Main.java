@@ -1,13 +1,45 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import models.Carro;
+import models.Calculadora;
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class Main {
+    static void main(String[] args) {
+    Scanner opcao = new Scanner(System.in);
+    Calculadora calc= new Calculadora();
+      Carro cruze = new Carro("chevrolet","cruze",2020);
+
+      cruze.mostrarInfo();
+
+        System.out.println("Bem vindo A calc escolha sua opção");
+        System.out.println("1 - adicao");
+        System.out.println("2 - subtracao");
+        System.out.println("3 - multiplicacao");
+        System.out.println("0 - divisao");
+        System.out.print("Escolha uma opção: ");
+        int escolha = opcao.nextInt();
+        System.out.println();
+
+        switch (escolha) {
+            case 1:
+                System.out.print("");
+                calc.adicao();
+                break;
+            case 2:
+
+                calc.subtrair();
+                break;
+            case 3:
+
+                calc.multiplicar();
+                break;
+
+            case 4:
+                calc.dividir();
+                break;
+
+            case 0:
+                System.exit(0);
+        }
+
+    }
 }
